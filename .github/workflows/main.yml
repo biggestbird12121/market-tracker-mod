@@ -16,9 +16,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.7.1
-      - run: gradle build
-        working-directory: market-tracker
+      - name: Build
+        run: |
+          DIR=$(dirname "$(find . -name build.gradle -not -path './.git/*' | head -1)")
+          echo "Building in: $DIR"
+          cd "$DIR"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: market-tracker-jar
-          path: market-tracker/build/libs/market-tracker-1.0.0.jar
+          path: "**/build/libs/market-tracker-1.0.0.jar"
