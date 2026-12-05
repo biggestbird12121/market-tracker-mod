@@ -17,7 +17,8 @@ jobs:
         with:
           gradle-version: 9.7.1
       - run: gradle build
+        working-directory: market-tracker
       - uses: actions/upload-artifact@v4
         with:
           name: market-tracker-jar
-          path: build/libs/market-tracker-1.0.0.jar
+          path: market-tracker/build/libs/market-tracker-1.0.0.jar
