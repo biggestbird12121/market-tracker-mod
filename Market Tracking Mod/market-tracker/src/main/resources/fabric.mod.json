@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "markettracker",
+  "version": "${version}",
+  "name": "Market Tracker",
+  "description": "Logs auction prices, shows median values and tax-aware flip profit. Display only, no automation.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.markettracker.MarketTracker"] },
+  "mixins": ["markettracker.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
