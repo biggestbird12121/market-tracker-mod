@@ -50,7 +50,7 @@ public class MarketTracker implements ClientModInitializer {
             // Debug: one chat message per opened menu so you can see what the mod sees.
             if (Config.DEBUG && items > 0 && lastReported != client.gui.screen()) {
                 lastReported = client.gui.screen();
-                client.gui.hud.getChat().addMessage(Component.literal("[MarketTracker] "
+                client.gui.hud.getChat().addClientSystemMessage(Component.literal("[MarketTracker] "
                         + screen.getClass().getSimpleName() + ": " + items + " items, "
                         + withLore + " with lore, " + priced + " priced"));
             }
