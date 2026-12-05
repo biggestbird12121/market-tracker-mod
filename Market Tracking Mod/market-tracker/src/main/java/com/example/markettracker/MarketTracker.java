@@ -31,7 +31,7 @@ public class MarketTracker implements ClientModInitializer {
             tick++;
             if (tick % 6000 == 0) PriceDatabase.save(); // every 5 min
             if (tick % 20 != 0) return;
-            if (!(client.screen instanceof AbstractContainerScreen<?> screen)) return;
+            if (!(client.gui.screen() instanceof AbstractContainerScreen<?> screen)) return;
             if (seen.size() > 20000) seen.clear();
             int items = 0, withLore = 0, priced = 0;
             for (Slot slot : screen.getMenu().slots) {
@@ -48,12 +48,11 @@ public class MarketTracker implements ClientModInitializer {
                 if (seen.add(sig)) PriceDatabase.record(key, unit.getAsDouble());
             }
             // Debug: one chat message per opened menu so you can see what the mod sees.
-            if (Config.DEBUG && items > 0 && lastReported != client.screen) {
-                lastReported = client.screen;
-                if (client.player != null)
-                    client.player.displayClientMessage(Component.literal("[MarketTracker] "
-                            + screen.getClass().getSimpleName() + ": " + items + " items, "
-                            + withLore + " with lore, " + priced + " priced"), false);
+            if (Config.DEBUG && items > 0 && lastReported != client.gui.screen()) {
+                lastReported = client.gui.screen();
+                client.gui.hud.getChat().addMessage(Component.literal("[MarketTracker] "
+                        + screen.getClass().getSimpleName() + ": " + items + " items, "
+                        + withLore + " with lore, " + priced + " priced"));
             }
         });
 
